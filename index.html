@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Soumi ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        h1 {
+            margin-top: 90px;
+            font-size: 26px;
+            padding: 0 20px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            margin: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: white;
+            color: #ff4b6e;
+        }
+
+        #noBtn {
+            background-color: #333;
+            color: white;
+            position: absolute;
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 20px;
+            padding: 0 20px;
+        }
+
+        /* Image Container */
+        .image-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        #loveImage {
+            width: 260px;
+            max-width: 80vw;
+            border-radius: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 2s ease, transform 2s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 4px solid rgba(255,255,255,0.6);
+        }
+
+        #loveImage.show {
+            opacity: 1;
+            transform: scale(1);
+            box-shadow: 0 0 30px rgba(255,255,255,0.9);
+        }
+
+        .overlay-text {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0,0,0,0.7);
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .overlay-text.show {
+            opacity: 1;
+        }
+
+        .couple-name {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 2s ease, transform 2s ease;
+        }
+
+        .couple-name.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typing-text {
+            margin-top: 15px;
+            font-size: 20px;
+            font-style: italic;
+            min-height: 28px;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0.8; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Soumi 💖<br>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+        <button id="noBtn" ontouchstart="moveNo()" onmouseover="moveNo()">No 🥀</button>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="image-container">
+        <img id="loveImage" src="soumi.jpg" alt="My Love">
+        <div class="overlay-text">My Forever 💍</div>
+    </div>
+
+    <div id="coupleName" class="couple-name">
+        Meowme ❤️ Harsh
+    </div>
+
+    <div id="typingText" class="typing-text"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="valentine.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function sayYes() {
+            document.getElementById("message").innerHTML =
+                "YOU JUST WON FREE KFC MOTI🍗<br><br>But more importantly... I love you so much Mishtidoi ❤️";
+
+            document.getElementById("bgMusic").play();
+
+            confetti({
+                particleCount: 160,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            document.getElementById("loveImage").classList.add("show");
+            document.querySelector(".overlay-text").classList.add("show");
+            document.getElementById("coupleName").classList.add("show");
+
+            startTyping();
+        }
+
+        function moveNo() {
+            var button = document.getElementById("noBtn");
+            var x = Math.random() * (window.innerWidth - 100);
+            var y = Math.random() * (window.innerHeight - 50);
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+        }
+
+        function startTyping() {
+            const text = "I love you more than words can explain... 💖";
+            const typingElement = document.getElementById("typingText");
+            typingElement.innerHTML = "";
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    typingElement.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(type, 70);
+                }
+            }
+            type();
+        }
+
+        // Floating hearts generator
+        setInterval(function() {
+            var heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💞";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(function() {
+                heart.remove();
+            }, 6000);
+        }, 500);
+    </script>
+
+</body>
+</html>
